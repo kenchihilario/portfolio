@@ -1,7 +1,7 @@
 (function(){
   var btns = [].slice.call(document.querySelectorAll('.snd-btn'));
   var docEl = document.documentElement;
-  var ctx = null, master, fxBus, bgBus, echo, on = true, armed = false, timer = null, nextT = 0, step = 0, lastHover = 0;
+  var ctx = null, master, fxBus, bgBus, echo, on = true, armed = false, timer = null, nextT = 0, step = 0;
   try{ if(localStorage.getItem('kh-sound') === 'off') on = false; }catch(e){}
 
   function ensure(){
@@ -22,35 +22,25 @@
   function dayMode(){ return docEl.getAttribute('data-mode') === 'light'; }
 
   function env(g, t, a, d, peak){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
-  function tone(f, t, d, type, peak, f2, bus){
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
-    env(g, t, .006, d, peak || .2); o.connect(g); g.connect(bus || fxBus); o.start(t); o.stop(t + d + .05);
+  var FILES = {click:'click', hop:'hop', cut:'cut', restore:'restore', deliver:'deliver', drop:'drop', chime:'tap'};
+  var LEVEL = {click:.5, hop:.25, cut:.7, restore:.6, deliver:.55, drop:.55, chime:.45};
+  var bufs = {}, loading = null;
+  function loadAll(){
+    if(loading) return loading;
+    loading = Promise.all(Object.keys(FILES).map(function(k){
+      return fetch('assets/audio/' + FILES[k] + '.mp3').then(function(r){ return r.arrayBuffer(); })
+        .then(function(a){ return ctx.decodeAudioData(a); })
+        .then(function(b){ bufs[k] = b; }).catch(function(){});
+    }));
+    return loading;
   }
-  function noise(t, d, peak, freq){
-    var n = Math.floor(ctx.sampleRate * d), b = ctx.createBuffer(1, n, ctx.sampleRate), c = b.getChannelData(0);
-    for(var i = 0; i < n; i++) c[i] = (Math.random() * 2 - 1) * (1 - i / n);
-    var s = ctx.createBufferSource(); s.buffer = b;
-    var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 3000; f.Q.value = 1.2;
-    var g = ctx.createGain(); g.gain.value = peak || .2; s.connect(f); f.connect(g); g.connect(fxBus); s.start(t);
+  function play(name){
+    if(!on || !ctx || ctx.state !== 'running' || !bufs[name]) return;
+    var s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = bufs[name]; g.gain.value = LEVEL[name] || .5;
+    s.connect(g); g.connect(fxBus); s.start();
   }
-  var lib = {
-    hover: function(t){ tone(1180, t, .05, 'sine', .05, 1560); },
-    click: function(t){ noise(t, .03, .22, 3600); tone(1700, t, .03, 'square', .05); },
-    hop:   function(t){ tone(740, t, .06, 'triangle', .07, 980); },
-    ping:  function(t){ tone(1318.5, t, .9, 'sine', .11); tone(1318.5, t + .3, .9, 'sine', .04); },
-    deliver: function(t){ tone(659.25, t, .22, 'triangle', .13); tone(987.77, t + .11, .4, 'triangle', .13); },
-    cut:   function(t){ noise(t, .28, .3, 2200); tone(520, t, .3, 'sawtooth', .09, 90); },
-    restore: function(t){ tone(440, t, .12, 'triangle', .1); tone(587.33, t + .08, .12, 'triangle', .1); tone(880, t + .16, .24, 'triangle', .11); },
-    drop:  function(t){ tone(160, t, .35, 'sine', .22, 55); noise(t, .12, .12, 500); },
-    night: function(t){ tone(420, t, .9, 'sine', .08, 130); },
-    morning: function(t){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, t + i * .07, .6, 'triangle', .07); }); },
-    chime: function(t){ tone(880, t, .5, 'sine', .1); tone(1318.5, t + .12, .8, 'sine', .08); }
-  };
-  function play(name, arg){
-    if(!on || !ctx || ctx.state !== 'running') return;
-    try{ (lib[name] || lib.click)(ctx.currentTime + .005, arg); }catch(e){}
-  }
+  function chime(){ loadAll().then(function(){ play('chime'); }); }
 
   var DARK_ROOTS = [55, 43.65, 65.41, 49], DARK_CH = [[220,261.63,329.63],[174.61,220,261.63],[196,261.63,329.63],[196,246.94,293.66]];
   var PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5], DAY_ROOTS = [65.41, 55, 87.31, 98];
@@ -106,7 +96,7 @@
   }
   function arm(first){
     if(!ensure()) return;
-    var go = function(){ if(on){ startMusic(); if(first) play('chime'); } };
+    var go = function(){ if(on){ startMusic(); loadAll(); if(first) chime(); } };
     if(ctx.state === 'suspended') ctx.resume().then(go).catch(function(){}); else go();
   }
   function firstGesture(){
@@ -121,7 +111,7 @@
       on = !on; try{ localStorage.setItem('kh-sound', on ? 'on' : 'off'); }catch(_){}
       paint(); armed = true;
       if(!ensure()) return;
-      if(on){ ctx.resume().then(function(){ startMusic(); play('chime'); }); } else { stopMusic(); }
+      if(on){ ctx.resume().then(function(){ startMusic(); chime(); }); } else { stopMusic(); }
     });
   });
   document.addEventListener('visibilitychange', function(){
@@ -129,24 +119,11 @@
     if(document.hidden) ctx.suspend(); else if(on) ctx.resume();
   });
 
-  var fine = window.matchMedia('(hover: hover)').matches;
   var TARGET = 'a,button,[role="button"],.kh-pj,.kh-tool,.ifc';
-  if(fine) document.addEventListener('pointerover', function(e){
-    var t = e.target.closest && e.target.closest(TARGET); if(!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
-    var now = performance.now(); if(now - lastHover < 90) return; lastHover = now; play('hover');
-  });
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest(TARGET); if(t && !t.classList.contains('snd-btn') && !t.classList.contains('mode-btn')) play('click');
   });
 
-  var seenFirst = false;
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(en){
-      en.forEach(function(x){ if(x.isIntersecting){ if(seenFirst) play('ping'); } });
-      seenFirst = true;
-    }, {threshold:.45});
-    [].forEach.call(document.querySelectorAll('section.sec, #summary'), function(s){ io.observe(s); });
-  }
   window.khAudio = { play: play, isOn: function(){ return on; } };
   paint();
 })();

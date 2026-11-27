@@ -618,8 +618,8 @@ html[data-mode="dark"] .kh-edu-pts li{ color:var(--kh-pill-text); }
   font-family:var(--kh-mono); font-size:clamp(10px,.85vw,12px); letter-spacing:.14em; text-transform:uppercase;
   color:var(--kh-muted); transition:color .2s ease-out;
 }
-.kh-xp-cue::after{ content:"What I did"; }
-.kh-xp-row[aria-expanded="true"] .kh-xp-cue::after{ content:"Hide"; }
+.kh-xp-cue::after{ content:"Read more"; }
+.kh-xp-row[aria-expanded="true"] .kh-xp-cue::after{ content:"Close"; }
 .kh-xp-row:hover .kh-xp-cue,.kh-xp-row:focus-visible .kh-xp-cue{ color:var(--kh-accent); }
 
 .kh-xp-co{

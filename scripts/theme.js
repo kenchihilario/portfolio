@@ -87,7 +87,6 @@
 
       if (window.khAudio) {
         window.khAudio.play('click');
-        window.khAudio.play(after === 'light' ? 'morning' : 'night');
       }
       if (!document.startViewTransition || noMotion) { apply(after); return; }
       if (after === 'light') {
