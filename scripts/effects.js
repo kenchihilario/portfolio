@@ -113,7 +113,7 @@
   function snd(n){ if(window.khAudio) window.khAudio.play(n); }
   function toggle(e, send){
     var k = key(e); cut[k] = !cut[k]; label(e);
-    say((cut[k] ? 'Cut cable ' : 'Restored cable ') + nm(e[0]) + ' - ' + nm(e[1]) + '.');
+    say((cut[k] ? 'Cut the cable between ' : 'Fixed the cable between ') + nm(e[0]) + ' and ' + nm(e[1]) + '.');
     snd(cut[k] ? 'cut' : 'restore');
     if(send) setTimeout(sendPacket, 350);
   }
@@ -139,7 +139,7 @@
       var rerouted = want.join('') !== real.join('') && want.some(function(id, i){ return i < want.length - 1 && cutBetween(id, want[i + 1]); });
       animate(real, false, function(pk){
         pk.parentNode.removeChild(pk);
-        say((rerouted ? 'Rerouted and delivered: ' : 'Delivered: ') + real.map(nm).join(' > '));
+        say((rerouted ? 'That cable was cut, so the packet went around: ' : 'Packet arrived: ') + real.map(nm).join(' > '));
         snd('deliver'); busy = false;
       });
     } else {
@@ -148,7 +148,7 @@
       var stop = part[part.length - 1];
       animate(part, true, function(pk){
         pk.classList.add('drop'); snd('drop');
-        say('Dropped at ' + nm(stop) + ': no working path to contact.');
+        say('Packet got stuck at ' + nm(stop) + '. No way to reach contact.');
         setTimeout(function(){ pk.parentNode && pk.parentNode.removeChild(pk); busy = false; }, 700);
       });
     }
@@ -156,12 +156,12 @@
   document.getElementById('rSend').addEventListener('click', function(){ snd('click'); sendPacket(); });
   document.getElementById('rCut').addEventListener('click', function(){
     var open = E.filter(function(e){ return !cut[key(e)]; });
-    if(!open.length){ say('Every cable is already cut.'); return; }
+    if(!open.length){ say('Every cable is cut already.'); return; }
     toggle(open[Math.floor(Math.random() * open.length)], true);
   });
   document.getElementById('rRestore').addEventListener('click', function(){
     var any = false; E.forEach(function(e){ if(cut[key(e)]){ cut[key(e)] = false; label(e); any = true; } });
-    say(any ? 'All cables restored.' : 'All cables already working.'); if(any) snd('restore');
+    say(any ? 'All cables fixed.' : 'Nothing to fix, all cables work.'); if(any) snd('restore');
   });
   var io = new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }, {threshold:.35});
   io.observe(svg);
