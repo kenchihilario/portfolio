@@ -1919,7 +1919,7 @@ html[data-mode="light"] .hx-isc img{background:transparent;padding:0}
 }
 
 .hx-facts{
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(3,1fr);
   max-width:1240px;margin:clamp(40px,4.4vw,60px) auto 0;
   border:1px solid var(--hx-line);border-radius:14px;background:var(--hx-panel);overflow:hidden;
 }
@@ -1932,7 +1932,7 @@ html[data-mode="light"] .hx-isc img{background:transparent;padding:0}
   .hx-body{grid-template-columns:1fr;gap:28px}
   .hx-stage{order:-1;justify-self:center;max-width:520px;aspect-ratio:1/1.02;margin-bottom:22px}
   .hx-facts{grid-template-columns:1fr 1fr}
-  .hx-facts div:nth-child(3){border-left:0}
+  .hx-facts div:nth-child(3){border-left:0;grid-column:1/-1}
   .hx-facts div:nth-child(n+3){border-top:1px solid var(--hx-line)}
 }
 @media (max-width:560px){

@@ -63,10 +63,10 @@
     ds: cisco('ds', 'Data Science Essentials with Python',
       'Python for data work: collecting, cleaning and analysing data with core data-science libraries.'),
     mech: {
-      title: 'NC II · Mechatronics', label: 'In progress',
-      about: 'National Certificate II from TESDA, trained at Metrologyx Training and Assessment Center, Inc. in Manila. Training ran from September 28 to October 26, 2026.',
-      fact: 'Assessment scheduled for Nov 24, 2026. Not earned yet.',
-      emptyNote: 'Assessment pending'
+      title: 'NC II · Mechatronics Servicing', earned: true, label: 'Earned',
+      about: 'National Certificate II from TESDA in Mechatronics Servicing: installing, configuring and testing mechatronics and automation devices and systems. Trained at Metrologyx Training and Assessment Center, Inc. in Manila.',
+      fact: 'Issued November 2026. Certificate number, ID photo, signature and QR code are hidden.',
+      image: 'certs/mech.webp'
     },
     ccna2: {
       title: 'CCNA: Switching, Routing, and Wireless Essentials', label: 'In progress',
@@ -83,8 +83,8 @@
     tesda: {
       title: 'NC II · Computer Systems Servicing', earned: true, label: 'Earned',
       about: 'National Certificate II from TESDA: PC assembly, installation, configuration and servicing of computer systems and networks.',
-      fact: 'Earned at Arandia College, Main.',
-      emptyNote: 'National Certificate'
+      fact: 'Earned at Arandia College, Main. Certificate number, ID photo, signature and QR code are hidden.',
+      image: 'certs/tesda.webp'
     }
   };
 
