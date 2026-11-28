@@ -57,34 +57,38 @@ html[data-mode="dark"]{
 }
 
 html[data-mode="light"]{
-  --kh-base:#FAF4E1;
-  --kh-text:#1F1A0C;
-  --kh-text-soft:#665D3E;
-  --kh-wash:#F3EACB;
-  --kh-paper:#FFFAEB;
-  --kh-rule:#E6DAAE;
-  --kh-ink:#1F1A0C;
-  --kh-accent:#E8B800;
-  --kh-accent-ink:#8F6200;
-  --kh-accent-rgb:232,184,0;
-  --kh-on-accent:#1F1A0C;
-  --kh-on-fill:#1F1A0C;
+  --kh-base:#EAE0C2;
+  --kh-text:#231C0C;
+  --kh-text-soft:#54492A;
+  --kh-wash:#E0D2A6;
+  --kh-paper:#F4ECD3;
+  --kh-rule:#C9B67A;
+  --kh-ink:#231C0C;
+  --kh-accent:#F0B400;
+  --kh-accent-ink:#704A00;
+  --kh-accent-rgb:240,180,0;
+  --kh-on-accent:#231C0C;
+  --kh-on-fill:#231C0C;
   --kh-footer-acc:#F2CC3F;
   --kh-footer-acc-rgb:242,204,63;
-  --kh-dock-bg:rgba(250,244,225,.92);
-  --kh-dock-line:#E4D8AB;
-  --kh-pill-edge:#CDBE86;
-  --kh-pill-dim:#E4D8AE;
-  --kh-pill-text:#766C49;
+  --kh-dock-bg:rgba(234,224,194,.94);
+  --kh-dock-line:#C9B67A;
+  --kh-pill-edge:#C9B676;
+  --kh-pill-dim:#CDBB82;
+  --kh-pill-text:#5E5330;
   --kh-scroll:#CDBF8A;
   --kh-scroll-hi:#B09F5C;
-  --kh-rail:#E8B800;
-  --kh-lens:#F0E5BC;
+  --kh-rail:#F0B400;
+  --kh-lens:#E0D2A6;
   --kh-cue:var(--kh-accent-ink);
-  --kh-chip-bg:#1F1A0C;
-  --kh-chip-text:#FFFAEB;
-  --kh-muted:#6A6141;
+  --kh-chip-bg:#1B1508;
+  --kh-chip-text:#F4ECD3;
+  --kh-muted:#5E5330;
   --kh-muted-strong:#4C4429;
+
+  /* these two only existed in dark mode, so hovers and thumbnails lost their colour in light */
+  --kh-sec-bg:#EAE0C2;
+  --kh-sec-hi:#F4ECD3;
 }
 
 *{
@@ -2180,3 +2184,102 @@ html[data-mode="light"] .kh-form{background:rgba(255,255,255,.7)!important;box-s
 .pf-zoom-x:hover{background:var(--kh-accent);color:var(--kh-on-accent)}
 @keyframes pfZoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pf-zoom-fig{animation:none}}
+
+
+/* ==========================================================================
+   LIGHT MODE REFINEMENT
+   Dark mode is untouched. Everything below only applies to data-mode="light".
+   ========================================================================== */
+
+/* Sun: sit behind the page instead of over it, so it no longer tints the
+   certificate badges or washes out the Sound / Light buttons. */
+html[data-mode="light"] .kh-sky{z-index:-1}
+html[data-mode="light"] .sun-glow{mix-blend-mode:normal;opacity:.45}
+html[data-mode="light"] .kh-hero.hx{background:none}
+
+/* Gold "Hilario" and other accent text: darker so it reads on cream */
+html[data-mode="light"] .kh-hero.hx{--hx-acc-ink:#8F5F00;--hx-panel:rgba(244,236,211,.85);--hx-line:#C9B67A;--hx-arch1:#EBD98F;--hx-arch2:#E0C970}
+
+/* Outlines of controls need 3:1 against the page, so use a deeper gold */
+html[data-mode="light"] .hx-btn:not(.hx-main),
+html[data-mode="light"] .rbtn,
+html[data-mode="light"] .kh-hero-top .snd-btn,
+html[data-mode="light"] .kh-hero-top .mode-btn{border-color:#B07A00}
+html[data-mode="light"] .kh-hero-top .mode-btn{background:var(--kh-paper)}
+html[data-mode="light"] .kh-hero-top .snd-btn[aria-pressed="true"],
+html[data-mode="light"] .kh-hero-top .mode-btn:hover,
+html[data-mode="light"] .kh-hero-top .snd-btn:hover{background:var(--kh-accent);border-color:#B07A00}
+
+/* Cards: paper-white surfaces with a soft warm shadow, like the raised navy panels in dark mode */
+html[data-mode="light"] .kh-edu-card,
+html[data-mode="light"] .kh-xp-row,
+html[data-mode="light"] .hx-facts{
+  background:var(--kh-paper);
+  border-color:var(--kh-rule);
+  box-shadow:0 12px 26px -16px rgba(90,60,0,.3);
+}
+html[data-mode="light"] .ifc{
+  border-color:var(--kh-rule);
+  box-shadow:0 12px 26px -18px rgba(122,82,0,.35);
+}
+html[data-mode="light"] .kh-edu-card:hover{box-shadow:0 18px 34px -16px rgba(122,82,0,.4)}
+
+/* List markers: the bright gold dash vanished on white */
+html[data-mode="light"] .kh-edu-pts li::before,
+html[data-mode="light"] .kh-xp-pts li::before{background:#B07A00}
+
+/* Network demo: clearer nodes, cables and packet on a paper card */
+html[data-mode="light"] .route-card{
+  background:var(--kh-paper);
+  border-color:var(--kh-rule);
+  box-shadow:0 18px 40px -26px rgba(122,82,0,.4);
+}
+html[data-mode="light"] .r-edge{stroke:#7A6A3A}
+html[data-mode="light"] .r-node circle{fill:var(--kh-paper);stroke:#B07A00;stroke-width:3.5}
+html[data-mode="light"] .r-node.end circle{fill:var(--kh-accent);stroke:#8A5E00}
+html[data-mode="light"] .r-pk{fill:#D97706;filter:drop-shadow(0 0 6px rgba(217,119,6,.6))}
+html[data-mode="light"] .r-edge.cut,
+html[data-mode="light"] .route-svg .r-edge.cut{stroke:#E0264A}
+html[data-mode="light"] .r-pk.drop,
+html[data-mode="light"] .route-svg .r-pk.drop{fill:#E0264A}
+
+/* Footer: the text is pale by design, but only dark mode gave it a dark
+   background, so in light mode it sat on beige. Make it a warm dark block. */
+html[data-mode="light"] .ft{
+  background-color:#17110A;
+  border-top:3px solid var(--kh-accent);
+}
+html[data-mode="light"] .ft .kh-foot-bg{
+  background:
+    linear-gradient(180deg,rgba(23,17,10,.78) 0%,rgba(23,17,10,.5) 50%,rgba(23,17,10,.9) 100%),
+    url(../contact-bg.webp) center 35% / cover no-repeat;
+}
+html[data-mode="light"] .ft-in{color:#F6EFDF}
+html[data-mode="light"] .ft-big a{
+  background:linear-gradient(100deg,#FBF4E2,#F2CC3F 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[data-mode="light"] .ft-sub{color:#D8CEB2}
+html[data-mode="light"] .ft-cv{background:#F6EFDF;color:#17110A}
+html[data-mode="light"] .ft-cv:hover,
+html[data-mode="light"] .ft-cv:focus-visible{background:var(--kh-footer-acc)}
+html[data-mode="light"] .ft-cv-alt{background:transparent;color:#F6EFDF}
+html[data-mode="light"] .ft-cv-alt:hover,
+html[data-mode="light"] .ft-cv-alt:focus-visible{background:var(--kh-footer-acc);color:#17110A}
+html[data-mode="light"] .ft-card{background:rgba(23,17,10,.92)}
+html[data-mode="light"] .ft-bar i{background:#8A7A45}
+html[data-mode="light"] .ft-bar span{color:#BDB397}
+html[data-mode="light"] .ft-list li,
+html[data-mode="light"] .ft-list a{color:#F6EFDF}
+html[data-mode="light"] .ft-list a{text-decoration-color:#8A7A45}
+html[data-mode="light"] .ft-fig figcaption{color:#EDE5CF;background:linear-gradient(180deg,rgba(23,17,10,.82),transparent)!important}
+html[data-mode="light"] .ft-foot{color:#BDB397}
+
+/* The page wrapper painted an opaque paper colour over everything, which hid the sun
+   and made the page the same colour as the cards. Let the ivory base show instead. */
+html[data-mode="light"] .kh-page{background:transparent}
+
+/* Eye comfort: no near-white surfaces. The form and stats strip used translucent white. */
+html[data-mode="light"] .kh-form{background:var(--kh-paper)!important;box-shadow:0 14px 30px rgba(90,60,0,.16)}
+html[data-mode="light"] .hx-facts{background:var(--kh-paper)}
+html[data-mode="light"] .r-node circle{fill:var(--kh-paper)}
