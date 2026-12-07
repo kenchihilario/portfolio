@@ -2302,3 +2302,6 @@ html[data-mode="dark"] .tw-stats span{color:#B4BCD6}
 .hx-status{display:block;padding:0;border:0;border-radius:0;background:none;max-width:46ch;font:500 clamp(15px,1.15vw,17px)/1.5 'Manrope','Segoe UI',system-ui,sans-serif;color:var(--hx-dim)}
 .hx-status a{color:var(--hx-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--hx-acc);text-decoration-thickness:2px;text-underline-offset:4px}
 .hx-status a:hover,.hx-status a:focus-visible{text-decoration-color:var(--hx-ink)}
+
+.hx-status.is-typing::after{content:'';display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--hx-acc);animation:hx-caret .8s steps(1) infinite}
+@keyframes hx-caret{50%{opacity:0}}
