@@ -67,7 +67,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var N = {K:{x:90,y:150,l:'kenchi',end:1}, A:{x:320,y:62,l:'switch A'}, B:{x:320,y:238,l:'switch B'}, R:{x:565,y:150,l:'router'}, C:{x:810,y:150,l:'contact',end:1}};
   var E = [['K','A'],['K','B'],['A','R'],['B','R'],['A','B'],['R','C']];
-  var cut = {}, busy = false, visible = false, logEl = document.getElementById('routeLog');
+  var cut = {}, flying = 0, visible = false, logEl = document.getElementById('routeLog');
   var edgeEls = {};
   function el(n, a, p){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
   function nm(i){ return N[i].l; }
@@ -133,14 +133,14 @@
     requestAnimationFrame(frame);
   }
   function sendPacket(){
-    if(busy) return; busy = true;
+    if(flying >= 8) return; flying++;
     var want = bfs(false), real = bfs(true);
     if(real){
       var rerouted = want.join('') !== real.join('') && want.some(function(id, i){ return i < want.length - 1 && cutBetween(id, want[i + 1]); });
       animate(real, false, function(pk){
         pk.parentNode.removeChild(pk);
         say((rerouted ? 'That cable was cut, so the packet went around: ' : 'Packet arrived: ') + real.map(nm).join(' > '));
-        snd('deliver'); busy = false;
+        snd('deliver'); flying--;
       });
     } else {
       var part = ['K'];
@@ -149,7 +149,7 @@
       animate(part, true, function(pk){
         pk.classList.add('drop'); snd('drop');
         say('Packet got stuck at ' + nm(stop) + '. No way to reach contact.');
-        setTimeout(function(){ pk.parentNode && pk.parentNode.removeChild(pk); busy = false; }, 700);
+        setTimeout(function(){ pk.parentNode && pk.parentNode.removeChild(pk); flying--; }, 700);
       });
     }
   }
