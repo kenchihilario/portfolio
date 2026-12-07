@@ -2298,3 +2298,7 @@ html[data-mode="light"] .r-node circle{fill:var(--kh-paper)}
 html[data-mode="dark"] .tw-stats li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
 html[data-mode="dark"] .tw-stats b{color:#EAEEFB}
 html[data-mode="dark"] .tw-stats span{color:#B4BCD6}
+
+.hx-status{display:block;padding:0;border:0;border-radius:0;background:none;max-width:46ch;font:500 clamp(15px,1.15vw,17px)/1.5 'Manrope','Segoe UI',system-ui,sans-serif;color:var(--hx-dim)}
+.hx-status a{color:var(--hx-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--hx-acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.hx-status a:hover,.hx-status a:focus-visible{text-decoration-color:var(--hx-ink)}
