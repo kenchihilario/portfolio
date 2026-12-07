@@ -68,6 +68,12 @@
       fact: 'Acquired November 2026.',
       image: 'certs/mech.webp'
     },
+    raijin: {
+      title: 'Raijin CTF 2026', earned: true, label: 'Participated',
+      about: 'Certificate of participation from the Raijin CTF team for the online capture-the-flag event. I entered solo as a team of one.',
+      fact: 'Played as koxacre (team kenchi). Rank #41, score 4750, 27 solves. Dec 6, 2026.',
+      image: 'certs/raijin-ctf-2026.webp'
+    },
     ccna2: {
       title: 'CCNA: Switching, Routing, and Wireless Essentials', label: 'In progress',
       about: 'Second course of the Cisco CCNA series: switching, routing and wireless essentials. Instructor-led through Cisco Networking Academy at Synertech Academy.',

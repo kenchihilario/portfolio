@@ -2293,3 +2293,8 @@ html[data-mode="light"] .r-node circle{fill:var(--kh-paper)}
 .tw-stats span{font:500 10.5px var(--kh-mono);letter-spacing:.06em;color:var(--kh-muted)}
 .tw-cert-link{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--kh-accent);color:var(--kh-text);text-decoration:none;font:600 13.5px var(--kh-sans)}
 .tw-cert-link:hover,.tw-cert-link:focus-visible{background:var(--kh-accent);color:var(--kh-on-accent)}
+
+.tw-cert-link{cursor:pointer;background:transparent}
+html[data-mode="dark"] .tw-stats li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+html[data-mode="dark"] .tw-stats b{color:#EAEEFB}
+html[data-mode="dark"] .tw-stats span{color:#B4BCD6}
