@@ -24,15 +24,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 
-<meta name="theme-color" content="#0E1330" id="chrome-tint">
+<meta name="theme-color" content="#F1F4EE" id="chrome-tint">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 
-document.documentElement.setAttribute('data-mode', 'dark');
+document.documentElement.setAttribute('data-mode', 'light');
 </script>
 <link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/trailwatch.css">
 <script defer src="scripts/main.js"></script>
 <script defer src="scripts/sound.js"></script>
 <script defer src="scripts/theme.js"></script>
@@ -238,7 +239,7 @@ document.documentElement.setAttribute('data-mode', 'dark');
     <dl class="hx-facts">
       <div><dt>300 hours</dt><dd>Systems administration internship at Cornersteel Systems</dd></div>
       <div><dt>11 courses</dt><dd>Completed with Cisco Networking Academy</dd></div>
-      <div><dt>7 projects</dt><dd>Public on GitHub, from Python to C++</dd></div>
+      <div><dt>8 projects</dt><dd>Public on GitHub, from Python to C++</dd></div>
     </dl>
     <p class="hx-offer"><span>Ready to learn</span>I have started with Wireshark and Nmap, and I worked with Linux, Samba Active Directory, Docker and Grafana / Loki during my 300-hour internship. I want to learn more from your team.</p>
 
@@ -337,12 +338,16 @@ document.documentElement.setAttribute('data-mode', 'dark');
         <div class="pf-text"><p class="pf-kicker">Featured 01</p><h3>LoRa Hiker Geofence Dashboard</h3><p class="pf-sub">Our PUP thesis · base camp console</p><p>A PHP and SQL dashboard for a two-way LoRa GPS tracking and geofence warning system for eco-trail hikers. It shows a field map, safe-zone status, hiker nodes, alerts and a packet log, and exports packet and event data as CSV.</p><p class="pf-result">Status: dashboard built, hardware integration is next.</p><ul class="pf-chips"><li>PHP</li><li>SQL</li><li>LoRa</li><li>GPS</li></ul><div class="pf-links"><a class="pf-link" href="https://github.com/kenchihilario/lora-hiker-geofence-dashboard" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></div></div>
       </article>
       <article class="pf-case">
+        <figure class="pf-shot pf-shot-phone"><img src="photos/projects/hikerapp.webp" width="922" height="1350" alt="Trailwatch Hiker phone app showing connection status, satellites in view and a waiting-for-GPS-fix card" loading="lazy" decoding="async"></figure>
+        <div class="pf-text"><p class="pf-kicker">Featured 02</p><h3>Trailwatch Hiker Phone App</h3><p class="pf-sub">Our PUP thesis · the hiker&rsquo;s phone</p><p>An offline Android app for the hiker end of the thesis. It records GPS fixes in a foreground service, keeps a local log, and hands each position to the hiker ESP32 over Bluetooth or USB so it can travel by LoRa to base camp. It also has an SOS hold button, an inactivity check and TEST / LIVE modes.</p><p class="pf-result">Status: builds and runs on a real phone; full phone, hiker, base and dashboard hardware test is still ahead.</p><ul class="pf-chips"><li>Android</li><li>Java</li><li>Bluetooth SPP</li><li>USB serial</li><li>GPS</li></ul><div class="pf-links"><a class="pf-link" href="https://github.com/kenchihilario/hikerapp" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></div></div>
+      </article>
+      <article class="pf-case">
         <figure class="pf-shot"><div class="pf-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="photos/projects/monitoring.webp" width="1920" height="1080" alt="Monitoring dashboard with live CPU, memory and network charts" loading="lazy" decoding="async"></figure>
-        <div class="pf-text"><p class="pf-kicker">Featured 02</p><h3>Monitoring System</h3><p class="pf-sub">Windows system monitoring dashboard</p><p>Live CPU, memory, network and disk I/O charts, per-core load, storage drives, top processes and recent Windows events. I built it to learn Windows system-level APIs and to work through the quirks of running Docker on WSL2.</p><p class="pf-result">Built end to end: data collection, backend and a frontend that handles lots of live-updating data.</p><ul class="pf-chips"><li>Windows APIs</li><li>Docker</li><li>WSL2</li></ul><div class="pf-links"><a class="pf-link" href="https://github.com/kenchihilario/Monitoring-System" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></div></div>
+        <div class="pf-text"><p class="pf-kicker">Featured 03</p><h3>Monitoring System</h3><p class="pf-sub">Windows system monitoring dashboard</p><p>Live CPU, memory, network and disk I/O charts, per-core load, storage drives, top processes and recent Windows events. I built it to learn Windows system-level APIs and to work through the quirks of running Docker on WSL2.</p><p class="pf-result">Built end to end: data collection, backend and a frontend that handles lots of live-updating data.</p><ul class="pf-chips"><li>Windows APIs</li><li>Docker</li><li>WSL2</li></ul><div class="pf-links"><a class="pf-link" href="https://github.com/kenchihilario/Monitoring-System" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></div></div>
       </article>
       <article class="pf-case">
         <figure class="pf-shot"><div class="pf-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="photos/projects/networktrainer-live.webp" width="1624" height="662" alt="3D scene of three laptops, a switch and a fault injection box, with controls to cut a cable" loading="lazy" decoding="async"></figure>
-        <div class="pf-text"><p class="pf-kicker">Featured 03</p><h3>NetworkTrainer</h3><p class="pf-sub">Our school project at PUP</p><p>An interactive 3D demo of our network fault trainer. Cut the cable to a laptop, switch to the x-ray view to look inside the fault injection box, and see what happens to each laptop.</p><p class="pf-result">Live and playable in the browser.</p><ul class="pf-chips"><li>HTML</li><li>3D</li><li>Vercel</li></ul><div class="pf-links"><a class="pf-link pf-link-main" href="https://networktrainer.vercel.app" target="_blank" rel="noopener noreferrer">Live demo<span aria-hidden="true"> ↗</span></a><a class="pf-link" href="https://github.com/kenchihilario/NetworkTrainer" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></div></div>
+        <div class="pf-text"><p class="pf-kicker">Featured 04</p><h3>NetworkTrainer</h3><p class="pf-sub">Our school project at PUP</p><p>An interactive 3D demo of our network fault trainer. Cut the cable to a laptop, switch to the x-ray view to look inside the fault injection box, and see what happens to each laptop.</p><p class="pf-result">Live and playable in the browser.</p><ul class="pf-chips"><li>HTML</li><li>3D</li><li>Vercel</li></ul><div class="pf-links"><a class="pf-link pf-link-main" href="https://networktrainer.vercel.app" target="_blank" rel="noopener noreferrer">Live demo<span aria-hidden="true"> ↗</span></a><a class="pf-link" href="https://github.com/kenchihilario/NetworkTrainer" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></div></div>
       </article>
     </div>
     <h3 class="pf-more">More builds</h3>
@@ -420,6 +425,11 @@ document.documentElement.setAttribute('data-mode', 'dark');
   <section class="sec kh-sec" id="events" aria-label="Events and learning">
     <div class="kh-head"><h2>Competitions &amp; events</h2><span class="kh-head-note kh-head-note-lg">Where I have competed and learned</span></div>
     <div class="kh-edu">
+      <article class="kh-edu-card"><div class="kh-edu-head"><img class="kh-edu-logo" src="logos/raijin.png" alt="Raijin CTF logo" style="object-fit:contain;border-radius:12px;background:#0B1E3F"><div class="kh-edu-txt"><h3>Raijin CTF 2026</h3><span class="kh-edu-when">Online CTF · Dec 6, 2026</span></div></div>
+        <p class="kh-edu-role">Participant<span class="kh-edu-focus">Capture the flag</span></p>
+        <ul class="tw-stats" aria-label="Raijin CTF 2026 result"><li><b>#41</b><span>RANK</span></li><li><b>4750</b><span>SCORE</span></li><li><b>27</b><span>SOLVES</span></li></ul>
+        <ul class="kh-edu-pts"><li>Played as koxacre (team kenchi) and solved 27 challenges. Certificate of participation issued by the Raijin CTF team.</li></ul>
+        <a class="tw-cert-link" href="certs/raijin-ctf-2026.webp" target="_blank" rel="noopener">View certificate</a></article>
       <article class="kh-edu-card"><div class="kh-edu-head"><img class="kh-edu-logo" src="logos/cyberph.png" alt="CyberPH" style="object-fit:contain;border-radius:12px;background:#000"><div class="kh-edu-txt"><h3>CyberPH: PacketCapture</h3><span class="kh-edu-when">Competition</span></div></div>
         <p class="kh-edu-role">Solo participant<span class="kh-edu-focus">Solo entry</span></p>
         <ul class="kh-edu-pts"><li>Entered the CyberPH PacketCapture competition solo, as a team of one.</li></ul></article>
@@ -470,7 +480,7 @@ document.documentElement.setAttribute('data-mode', 'dark');
     <div class="kh-next">
       <span class="kh-next-kick">In the lab</span>
       <h2 class="kh-next-title">LoRa hiker safety</h2>
-      <p>Our PUP thesis: two-way LoRa GPS tracking with geofence warnings for eco-trail hikers. The dashboard is on GitHub and the hardware integration is next.</p>
+      <p>Our PUP thesis: two-way LoRa GPS tracking with geofence warnings for eco-trail hikers. The dashboard and the hiker phone app are on GitHub, and the full hardware test is next.</p>
       <span class="kh-next-meta">Work in progress · PUP thesis</span>
     </div>
   </section>
