@@ -2287,17 +2287,7 @@ html[data-mode="light"] .r-node circle{fill:var(--kh-paper)}
 /* HikerApp phone screenshot + Raijin CTF result chips */
 .pf-shot-phone{display:flex;justify-content:center;background:var(--kh-wash);padding:18px 0}
 .pf-shot-phone img{width:auto;max-width:78%;max-height:560px;border-radius:14px;border:1px solid var(--kh-rule)}
-.tw-stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.tw-stats li{display:flex;flex-direction:column;gap:1px;padding:7px 12px;border:1px solid var(--kh-pill-edge);border-radius:10px;background:var(--kh-wash)}
-.tw-stats b{font:600 17px/1.2 var(--kh-display);color:var(--kh-text)}
-.tw-stats span{font:500 10.5px var(--kh-mono);letter-spacing:.06em;color:var(--kh-muted)}
-.tw-cert-link{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--kh-accent);color:var(--kh-text);text-decoration:none;font:600 13.5px var(--kh-sans)}
-.tw-cert-link:hover,.tw-cert-link:focus-visible{background:var(--kh-accent);color:var(--kh-on-accent)}
 
-.tw-cert-link{cursor:pointer;background:transparent}
-html[data-mode="dark"] .tw-stats li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
-html[data-mode="dark"] .tw-stats b{color:#EAEEFB}
-html[data-mode="dark"] .tw-stats span{color:#B4BCD6}
 
 .hx-status{display:block;padding:0;border:0;border-radius:0;background:none;max-width:46ch;font:500 clamp(15px,1.15vw,17px)/1.5 'Manrope','Segoe UI',system-ui,sans-serif;color:var(--hx-dim)}
 .hx-status a{color:var(--hx-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--hx-acc);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -2305,3 +2295,12 @@ html[data-mode="dark"] .tw-stats span{color:#B4BCD6}
 
 .hx-status.is-typing::after{content:'';display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--hx-acc);animation:hx-caret .8s steps(1) infinite}
 @keyframes hx-caret{50%{opacity:0}}
+
+/* Raijin result line and certificate link */
+.tw-stats{display:flex;flex-wrap:wrap;row-gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tw-stats li{display:flex;align-items:baseline;gap:6px;padding:0 16px;border-left:1px solid rgba(128,128,128,.35)}
+.tw-stats li:first-child{padding-left:0;border-left:0}
+.tw-stats b{font:700 19px/1.2 var(--kh-display);color:var(--kh-text)}
+.tw-stats span{font:500 13px var(--kh-sans);text-transform:lowercase;letter-spacing:0;color:var(--kh-text-soft)}
+.tw-cert-link{display:inline-block;margin-top:14px;padding:0 0 2px;border:0;border-bottom:1.5px solid var(--kh-accent);border-radius:0;background:none;color:var(--kh-text);font:600 14px var(--kh-sans);cursor:pointer;transition:border-color .2s}
+.tw-cert-link:hover,.tw-cert-link:focus-visible{border-bottom-color:var(--kh-text)}
