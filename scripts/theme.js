@@ -2,7 +2,7 @@
   var docEl = document.documentElement;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
   var chromeTint = document.getElementById('chrome-tint');
-  var TINT = { light: '#F1F4EE', dark: '#0F211A' };
+  var TINT = { light: '#E8ECFA', dark: '#0E1330' };
   var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FEATHER = 0.55;
 

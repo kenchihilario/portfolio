@@ -8,7 +8,7 @@ Live site: https://kenchihilario.vercel.app
 
 It's plain HTML, CSS and JavaScript. No framework and no build step. Open `index.html` in a browser and it works.
 
-- `styles/style.css` has the base styling and `styles/trailwatch.css` sets the forest-green and paper look (colours, serif headings, flatter cards) on top of it.
+- `styles/style.css` has all the styling.
 - `scripts/` has a few small JS files: theme toggle, menu, sound, intro screen, effects, certificates and project screenshots.
 - `certs/`, `photos/` and `logos/` hold the images and certificate files.
 
