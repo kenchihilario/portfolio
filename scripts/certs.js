@@ -74,6 +74,12 @@
       fact: 'Played as koxacre (team kenchi). Rank #41, score 4750, 27 solves. Dec 6, 2026.',
       image: 'certs/raijin-ctf-2026.webp'
     },
+    oraclesql: {
+      title: 'Database Programming with SQL', earned: true, label: 'Earned',
+      about: 'Oracle Academy Award of Completion for Database Programming with SQL (English): writing SQL queries, working with relational tables and building on database fundamentals.',
+      fact: 'Completed June 19, 2026. Group photo with classmates who finished the course.',
+      image: 'certs/oracle-sql.webp'
+    },
     ccna2: {
       title: 'CCNA: Switching, Routing, and Wireless Essentials', label: 'In progress',
       about: 'Second course of the Cisco CCNA series: switching, routing and wireless essentials. Instructor-led through Cisco Networking Academy at Synertech Academy.',
